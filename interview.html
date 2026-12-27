@@ -1,0 +1,10 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Smart Complaint Router | Interview notes</title>
+<style>@page{size:A4;margin:17mm}body{margin:auto;max-width:700px;padding:4%;font:16px/1.45 system-ui;color:#142f37}h1{font:36px Georgia}h2{font-size:17px;color:#016652;margin-bottom:3px}p{margin:4px 0 14px}aside{background:#e6f5ee;padding:14px;border-left:4px solid teal}small{letter-spacing:1px}@media print{body{padding:0;font-size:11pt}}</style>
+<small>YOJAK CHOUBISA / OFFICIAL ARCHIVE EDITION</small><h1>Smart Complaint Router</h1>
+<aside>“This AI-assisted study tests whether complaint text can suggest the recorded product. At a 90% validation target, the rule covered 79.44% of June complaints with 89.99% automatic precision. I’d retain human triage and audit each queue.”</aside>
+<h2>Why did the source matter?</h2><p>The live API dropped narratives. The official CFPB archive still has them. Export 4 yielded 143,515 usable cases versus 35,323 in the mirror shard. Only 5,077 cleaned June pairs overlap. Both training and evaluation changed.</p>
+<h2>What prevents leakage?</h2><p>Strip masks and numbers, drop short inputs, keep the earliest cleaned copy. Fit words, pairs and class weights on January–April 2023. May selects the rule. June tests it. No issue, company or response fields.</p>
+<h2>Why macro F1?</h2><p>It gives each product equal weight. Always picking the largest class scored 0.081. TF-IDF and balanced logistic regression scored 0.730, with 82.60% accuracy across all nine products.</p>
+<h2>Explain the decision</h2><p>At score ≥ 0.65, 18,083 of 22,763 passed. Of those, 1,811 were wrong. Another 4,680 needed review. Review outcomes are unknown. Scores are ranking signals, not calibrated odds.</p>
+<h2>What could go wrong?</h2><p>Student-loan suggestions got 132 of 174 right (roughly 69%–82%). Verify per-queue performance with reviewers on new data before automation. Product is only a proxy for routing.</p>
+<small>CFPB FOIA Export 4 · Assisted by OpenAI Codex</small></html>

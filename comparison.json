@@ -1,0 +1,34 @@
+{
+  "counts": {
+    "eligible": {
+      "mirror": 47279,
+      "official": 234717,
+      "common": 47274,
+      "mirror_only": 5,
+      "official_only": 187443
+    },
+    "train": {
+      "mirror": 24883,
+      "official": 96397,
+      "common": 24859,
+      "mirror_only": 24,
+      "official_only": 71538
+    },
+    "validation": {
+      "mirror": 5197,
+      "official": 24355,
+      "common": 5090,
+      "mirror_only": 107,
+      "official_only": 19265
+    },
+    "test": {
+      "mirror": 5243,
+      "official": 22763,
+      "common": 5077,
+      "mirror_only": 166,
+      "official_only": 17686
+    }
+  },
+  "official_digest": "a904f6fb7faf67aa28156215dd81d09d33a8865d215ba31a110e0e7a657091ef",
+  "mirror_digest": "1de8ab0db2e69e9275f86e4b091a9349637624317a100b5897108da61a9ad9aa"
+}

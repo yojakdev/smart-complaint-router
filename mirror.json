@@ -1,0 +1,780 @@
+{
+  "raw": 47279,
+  "sizes": [
+    24883,
+    5197,
+    5243
+  ],
+  "labels": [
+    "Checking or savings account",
+    "Credit card or prepaid card",
+    "Credit reporting, credit repair services, or other personal consumer reports",
+    "Debt collection",
+    "Money transfer, virtual currency, or money service",
+    "Mortgage",
+    "Payday loan, title loan, or personal loan",
+    "Student loan",
+    "Vehicle loan or lease"
+  ],
+  "digest": "1de8ab0db2e69e9275f86e4b091a9349637624317a100b5897108da61a9ad9aa",
+  "baseline": {
+    "macro": 0.08587217996229114,
+    "accuracy": 0.6297921037573908
+  },
+  "model": {
+    "macro": 0.7043629287434721,
+    "accuracy": 0.8306313179477398
+  },
+  "validation": [
+    {
+      "t": 0.0,
+      "n": 5197,
+      "wrong": 787,
+      "coverage": 1.0,
+      "precision": 0.8485664806619203,
+      "interval": [
+        0.8385630481174449,
+        0.8580549761653944
+      ]
+    },
+    {
+      "t": 0.35,
+      "n": 5014,
+      "wrong": 676,
+      "coverage": 0.9647873773330767,
+      "precision": 0.8651775029916234,
+      "interval": [
+        0.8554438018591443,
+        0.8743520529960588
+      ]
+    },
+    {
+      "t": 0.4,
+      "n": 4907,
+      "wrong": 621,
+      "coverage": 0.9441985761015971,
+      "precision": 0.8734460974118606,
+      "interval": [
+        0.863850423863999,
+        0.8824575002197264
+      ]
+    },
+    {
+      "t": 0.45,
+      "n": 4797,
+      "wrong": 569,
+      "coverage": 0.9230325187608236,
+      "precision": 0.8813841984573692,
+      "interval": [
+        0.8719275044460773,
+        0.8902305305117935
+      ]
+    },
+    {
+      "t": 0.5,
+      "n": 4619,
+      "wrong": 501,
+      "coverage": 0.88878198960939,
+      "precision": 0.8915349642779823,
+      "interval": [
+        0.8822394097217586,
+        0.9001797845677452
+      ]
+    },
+    {
+      "t": 0.55,
+      "n": 4438,
+      "wrong": 440,
+      "coverage": 0.8539542043486626,
+      "precision": 0.9008562415502479,
+      "interval": [
+        0.8917138102613691,
+        0.9093052985695267
+      ]
+    },
+    {
+      "t": 0.6,
+      "n": 4260,
+      "wrong": 386,
+      "coverage": 0.8197036751972292,
+      "precision": 0.9093896713615024,
+      "interval": [
+        0.9003966596048883,
+        0.9176449862198535
+      ]
+    },
+    {
+      "t": 0.65,
+      "n": 4049,
+      "wrong": 333,
+      "coverage": 0.7791033288435636,
+      "precision": 0.917757470980489,
+      "interval": [
+        0.9088938193554882,
+        0.9258291562476046
+      ]
+    },
+    {
+      "t": 0.7,
+      "n": 3828,
+      "wrong": 275,
+      "coverage": 0.7365787954589186,
+      "precision": 0.9281609195402298,
+      "interval": [
+        0.9195443432514773,
+        0.9359189932288197
+      ]
+    },
+    {
+      "t": 0.75,
+      "n": 3593,
+      "wrong": 232,
+      "coverage": 0.6913604002309024,
+      "precision": 0.9354300027831896,
+      "interval": [
+        0.9269196240525893,
+        0.9430102610999843
+      ]
+    },
+    {
+      "t": 0.8,
+      "n": 3283,
+      "wrong": 187,
+      "coverage": 0.6317106022705407,
+      "precision": 0.9430399025281755,
+      "interval": [
+        0.9345816831422438,
+        0.9504624881375646
+      ]
+    },
+    {
+      "t": 0.85,
+      "n": 2932,
+      "wrong": 133,
+      "coverage": 0.5641716374831633,
+      "precision": 0.9546384720327421,
+      "interval": [
+        0.9464925587602182,
+        0.9615945805459349
+      ]
+    },
+    {
+      "t": 0.9,
+      "n": 2433,
+      "wrong": 84,
+      "coverage": 0.46815470463729075,
+      "precision": 0.9654747225647349,
+      "interval": [
+        0.95745481487557,
+        0.9720270193150475
+      ]
+    },
+    {
+      "t": 0.95,
+      "n": 1605,
+      "wrong": 40,
+      "coverage": 0.3088320184721955,
+      "precision": 0.9750778816199377,
+      "interval": [
+        0.9662420005985386,
+        0.9816449759689496
+      ]
+    }
+  ],
+  "threshold": 0.55,
+  "test": [
+    {
+      "t": 0.0,
+      "n": 5243,
+      "wrong": 888,
+      "coverage": 1.0,
+      "precision": 0.8306313179477398,
+      "interval": [
+        0.8202372454274253,
+        0.8405412312851174
+      ]
+    },
+    {
+      "t": 0.35,
+      "n": 5059,
+      "wrong": 762,
+      "coverage": 0.9649055884035858,
+      "precision": 0.8493773473018383,
+      "interval": [
+        0.8392559995873309,
+        0.8589684915758926
+      ]
+    },
+    {
+      "t": 0.4,
+      "n": 4933,
+      "wrong": 701,
+      "coverage": 0.9408735456799542,
+      "precision": 0.857895803770525,
+      "interval": [
+        0.8478734781929925,
+        0.8673611365858167
+      ]
+    },
+    {
+      "t": 0.45,
+      "n": 4786,
+      "wrong": 634,
+      "coverage": 0.9128361625023841,
+      "precision": 0.8675302966987045,
+      "interval": [
+        0.8576304521842489,
+        0.8768406000526351
+      ]
+    },
+    {
+      "t": 0.5,
+      "n": 4599,
+      "wrong": 549,
+      "coverage": 0.87716955941255,
+      "precision": 0.8806262230919765,
+      "interval": [
+        0.870936316408017,
+        0.8896807771717403
+      ]
+    },
+    {
+      "t": 0.55,
+      "n": 4384,
+      "wrong": 470,
+      "coverage": 0.8361625023841313,
+      "precision": 0.8927919708029197,
+      "interval": [
+        0.8832874413354171,
+        0.9016087135303373
+      ]
+    },
+    {
+      "t": 0.6,
+      "n": 4210,
+      "wrong": 413,
+      "coverage": 0.8029753957657829,
+      "precision": 0.9019002375296912,
+      "interval": [
+        0.8925452557987904,
+        0.9105224247708827
+      ]
+    },
+    {
+      "t": 0.65,
+      "n": 3983,
+      "wrong": 352,
+      "coverage": 0.7596795727636849,
+      "precision": 0.9116244037157921,
+      "interval": [
+        0.9024080441909996,
+        0.920047505585545
+      ]
+    },
+    {
+      "t": 0.7,
+      "n": 3755,
+      "wrong": 298,
+      "coverage": 0.7161930192637803,
+      "precision": 0.9206391478029294,
+      "interval": [
+        0.9115573029823952,
+        0.928861191907094
+      ]
+    },
+    {
+      "t": 0.75,
+      "n": 3521,
+      "wrong": 248,
+      "coverage": 0.671562082777036,
+      "precision": 0.9295654643567168,
+      "interval": [
+        0.9206370099646172,
+        0.9375575823824543
+      ]
+    },
+    {
+      "t": 0.8,
+      "n": 3227,
+      "wrong": 192,
+      "coverage": 0.6154873164218959,
+      "precision": 0.9405020142547258,
+      "interval": [
+        0.9318044638127757,
+        0.9481520156382749
+      ]
+    },
+    {
+      "t": 0.85,
+      "n": 2810,
+      "wrong": 138,
+      "coverage": 0.535952698836544,
+      "precision": 0.9508896797153025,
+      "interval": [
+        0.9422657250157473,
+        0.9582824792612806
+      ]
+    },
+    {
+      "t": 0.9,
+      "n": 2276,
+      "wrong": 77,
+      "coverage": 0.43410261300781994,
+      "precision": 0.9661687170474517,
+      "interval": [
+        0.9579202929332485,
+        0.972846125224925
+      ]
+    },
+    {
+      "t": 0.95,
+      "n": 1513,
+      "wrong": 37,
+      "coverage": 0.2885752431813847,
+      "precision": 0.9755452742894911,
+      "interval": [
+        0.9664750986735189,
+        0.9822066885348489
+      ]
+    }
+  ],
+  "selected": {
+    "n": 4384,
+    "wrong": 470,
+    "coverage": 0.8361625023841313,
+    "precision": 0.8927919708029197,
+    "interval": [
+      0.8832874413354171,
+      0.9016087135303373
+    ]
+  },
+  "groups": {
+    "Checking or savings account": {
+      "total": 380,
+      "hits": 312,
+      "auto": {
+        "n": 317,
+        "wrong": 57,
+        "coverage": 0.060461567804691974,
+        "precision": 0.8201892744479495,
+        "interval": [
+          0.7741590738476526,
+          0.8585518963008569
+        ]
+      },
+      "sent": 294
+    },
+    "Credit card or prepaid card": {
+      "total": 457,
+      "hits": 320,
+      "auto": {
+        "n": 335,
+        "wrong": 75,
+        "coverage": 0.06389471676521076,
+        "precision": 0.7761194029850746,
+        "interval": [
+          0.728494265782958,
+          0.8174835598441197
+        ]
+      },
+      "sent": 320
+    },
+    "Credit reporting, credit repair services, or other personal consumer reports": {
+      "total": 3302,
+      "hits": 2881,
+      "auto": {
+        "n": 2763,
+        "wrong": 80,
+        "coverage": 0.5269883654396338,
+        "precision": 0.9710459645313065,
+        "interval": [
+          0.9641098452482014,
+          0.9766740435006158
+        ]
+      },
+      "sent": 2942
+    },
+    "Debt collection": {
+      "total": 553,
+      "hits": 429,
+      "auto": {
+        "n": 514,
+        "wrong": 146,
+        "coverage": 0.09803547587259202,
+        "precision": 0.7159533073929961,
+        "interval": [
+          0.6754768410323561,
+          0.7532256811288609
+        ]
+      },
+      "sent": 434
+    },
+    "Money transfer, virtual currency, or money service": {
+      "total": 148,
+      "hits": 101,
+      "auto": {
+        "n": 112,
+        "wrong": 30,
+        "coverage": 0.021361815754339118,
+        "precision": 0.7321428571428571,
+        "interval": [
+          0.6434335581142351,
+          0.8054552693881475
+        ]
+      },
+      "sent": 105
+    },
+    "Mortgage": {
+      "total": 182,
+      "hits": 171,
+      "auto": {
+        "n": 178,
+        "wrong": 21,
+        "coverage": 0.03395002860957467,
+        "precision": 0.8820224719101124,
+        "interval": [
+          0.8263756827901924,
+          0.9215279872171106
+        ]
+      },
+      "sent": 158
+    },
+    "Payday loan, title loan, or personal loan": {
+      "total": 78,
+      "hits": 37,
+      "auto": {
+        "n": 31,
+        "wrong": 10,
+        "coverage": 0.005912645432004577,
+        "precision": 0.6774193548387096,
+        "interval": [
+          0.501406855599508,
+          0.8143076925268696
+        ]
+      },
+      "sent": 35
+    },
+    "Student loan": {
+      "total": 40,
+      "hits": 25,
+      "auto": {
+        "n": 31,
+        "wrong": 12,
+        "coverage": 0.005912645432004577,
+        "precision": 0.6129032258064516,
+        "interval": [
+          0.43823801141131963,
+          0.7626712464872843
+        ]
+      },
+      "sent": 21
+    },
+    "Vehicle loan or lease": {
+      "total": 103,
+      "hits": 79,
+      "auto": {
+        "n": 103,
+        "wrong": 39,
+        "coverage": 0.019645241274079725,
+        "precision": 0.6213592233009708,
+        "interval": [
+          0.5249169306073664,
+          0.7090743237355112
+        ]
+      },
+      "sent": 75
+    }
+  },
+  "errors": [
+    [
+      "Credit reporting, credit repair services, or other personal consumer reports",
+      "Debt collection",
+      206
+    ],
+    [
+      "Credit reporting, credit repair services, or other personal consumer reports",
+      "Credit card or prepaid card",
+      91
+    ],
+    [
+      "Credit card or prepaid card",
+      "Credit reporting, credit repair services, or other personal consumer reports",
+      60
+    ],
+    [
+      "Debt collection",
+      "Credit reporting, credit repair services, or other personal consumer reports",
+      59
+    ],
+    [
+      "Credit card or prepaid card",
+      "Checking or savings account",
+      49
+    ],
+    [
+      "Credit reporting, credit repair services, or other personal consumer reports",
+      "Vehicle loan or lease",
+      41
+    ],
+    [
+      "Money transfer, virtual currency, or money service",
+      "Checking or savings account",
+      33
+    ],
+    [
+      "Checking or savings account",
+      "Money transfer, virtual currency, or money service",
+      31
+    ],
+    [
+      "Checking or savings account",
+      "Credit card or prepaid card",
+      27
+    ],
+    [
+      "Debt collection",
+      "Credit card or prepaid card",
+      25
+    ],
+    [
+      "Credit reporting, credit repair services, or other personal consumer reports",
+      "Mortgage",
+      25
+    ],
+    [
+      "Credit reporting, credit repair services, or other personal consumer reports",
+      "Checking or savings account",
+      25
+    ],
+    [
+      "Credit reporting, credit repair services, or other personal consumer reports",
+      "Payday loan, title loan, or personal loan",
+      16
+    ],
+    [
+      "Credit card or prepaid card",
+      "Debt collection",
+      14
+    ],
+    [
+      "Credit reporting, credit repair services, or other personal consumer reports",
+      "Student loan",
+      12
+    ],
+    [
+      "Debt collection",
+      "Vehicle loan or lease",
+      11
+    ],
+    [
+      "Payday loan, title loan, or personal loan",
+      "Credit reporting, credit repair services, or other personal consumer reports",
+      11
+    ],
+    [
+      "Credit card or prepaid card",
+      "Money transfer, virtual currency, or money service",
+      11
+    ],
+    [
+      "Debt collection",
+      "Payday loan, title loan, or personal loan",
+      9
+    ],
+    [
+      "Vehicle loan or lease",
+      "Credit reporting, credit repair services, or other personal consumer reports",
+      8
+    ],
+    [
+      "Payday loan, title loan, or personal loan",
+      "Credit card or prepaid card",
+      8
+    ],
+    [
+      "Debt collection",
+      "Checking or savings account",
+      7
+    ],
+    [
+      "Payday loan, title loan, or personal loan",
+      "Vehicle loan or lease",
+      7
+    ],
+    [
+      "Payday loan, title loan, or personal loan",
+      "Mortgage",
+      7
+    ],
+    [
+      "Money transfer, virtual currency, or money service",
+      "Credit card or prepaid card",
+      7
+    ],
+    [
+      "Vehicle loan or lease",
+      "Payday loan, title loan, or personal loan",
+      6
+    ],
+    [
+      "Debt collection",
+      "Mortgage",
+      5
+    ],
+    [
+      "Checking or savings account",
+      "Debt collection",
+      5
+    ],
+    [
+      "Credit reporting, credit repair services, or other personal consumer reports",
+      "Money transfer, virtual currency, or money service",
+      5
+    ],
+    [
+      "Mortgage",
+      "Money transfer, virtual currency, or money service",
+      4
+    ],
+    [
+      "Debt collection",
+      "Student loan",
+      4
+    ],
+    [
+      "Money transfer, virtual currency, or money service",
+      "Debt collection",
+      4
+    ],
+    [
+      "Student loan",
+      "Debt collection",
+      4
+    ],
+    [
+      "Student loan",
+      "Credit reporting, credit repair services, or other personal consumer reports",
+      4
+    ],
+    [
+      "Payday loan, title loan, or personal loan",
+      "Debt collection",
+      4
+    ],
+    [
+      "Vehicle loan or lease",
+      "Debt collection",
+      4
+    ],
+    [
+      "Debt collection",
+      "Money transfer, virtual currency, or money service",
+      4
+    ],
+    [
+      "Student loan",
+      "Mortgage",
+      3
+    ],
+    [
+      "Mortgage",
+      "Credit reporting, credit repair services, or other personal consumer reports",
+      3
+    ],
+    [
+      "Checking or savings account",
+      "Credit reporting, credit repair services, or other personal consumer reports",
+      3
+    ],
+    [
+      "Mortgage",
+      "Checking or savings account",
+      2
+    ],
+    [
+      "Payday loan, title loan, or personal loan",
+      "Money transfer, virtual currency, or money service",
+      2
+    ],
+    [
+      "Credit card or prepaid card",
+      "Mortgage",
+      2
+    ],
+    [
+      "Vehicle loan or lease",
+      "Mortgage",
+      2
+    ],
+    [
+      "Student loan",
+      "Credit card or prepaid card",
+      2
+    ],
+    [
+      "Payday loan, title loan, or personal loan",
+      "Checking or savings account",
+      2
+    ],
+    [
+      "Vehicle loan or lease",
+      "Credit card or prepaid card",
+      2
+    ],
+    [
+      "Vehicle loan or lease",
+      "Money transfer, virtual currency, or money service",
+      2
+    ],
+    [
+      "Money transfer, virtual currency, or money service",
+      "Mortgage",
+      1
+    ],
+    [
+      "Student loan",
+      "Payday loan, title loan, or personal loan",
+      1
+    ],
+    [
+      "Checking or savings account",
+      "Mortgage",
+      1
+    ],
+    [
+      "Mortgage",
+      "Debt collection",
+      1
+    ],
+    [
+      "Mortgage",
+      "Credit card or prepaid card",
+      1
+    ],
+    [
+      "Checking or savings account",
+      "Payday loan, title loan, or personal loan",
+      1
+    ],
+    [
+      "Student loan",
+      "Money transfer, virtual currency, or money service",
+      1
+    ],
+    [
+      "Money transfer, virtual currency, or money service",
+      "Credit reporting, credit repair services, or other personal consumer reports",
+      1
+    ],
+    [
+      "Money transfer, virtual currency, or money service",
+      "Payday loan, title loan, or personal loan",
+      1
+    ],
+    [
+      "Credit card or prepaid card",
+      "Payday loan, title loan, or personal loan",
+      1
+    ]
+  ]
+}
