@@ -1,7 +1,7 @@
 # Smart Complaint Router | Official archive edition
 Yojak Choubisa · AI-assisted study. OpenAI Codex generated code, ran the experiments and drafted the materials. No affiliation with CFPB.
 
-**Open report.html locally.** The report works offline. Scroll wide tables horizontally on phones. The one-page interview.html and HINGLISH.md explain how to defend the decisions.
+**[Open the live report](https://yojakdev.github.io/smart-complaint-router/report.html)** or open `report.html` locally. The report works offline. Its score-cutoff explorer compares saved May validation and June held-out diagnostics without changing the locked policy. Scroll wide tables horizontally on phones. The one-page interview.html and HINGLISH.md explain how to defend the decisions.
 
 ## Source correction
 Historical narratives remain available from the [official CFPB FOIA archive](https://www.consumerfinance.gov/foia-requests/foia-electronic-reading-room/cfpb-consumer-complaint-database-narratives-archive/) despite their removal from the live database. Export 4 is now the primary source in this separate edition. The previous mirror results remain frozen in mirror.json. See SOURCE.md for checksums, terms and overlap definitions.

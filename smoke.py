@@ -14,6 +14,15 @@ with sync_playwright() as pw:
         assert f"{scope['r']['selected']['wrong']:,} wrong" in page.inner_text('body')
         assert 'Official ZIP' in page.inner_text('body')
         assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+        assert page.locator('#junPrecision').inner_text()=='89.99%'
+        assert page.locator('#junCoverage').inner_text()=='79.44%'
+        page.select_option('#cutoff',label='0.55')
+        assert page.locator('#junCoverage').inner_text()=='87.10%'
+        assert page.locator('#junPrecision').inner_text()=='87.63%'
+        assert 'locked policy remains 0.65' in page.locator('#cutoff-status').inner_text()
+        assert page.locator('.pick').count()==1
+        page.select_option('#cutoff',label='0.65 (locked policy)')
+        assert page.locator('#junWrong').inner_text()=='1,811'
         page.locator('summary').click()
         assert page.locator('details[open]').count()
         print(width,'OK')

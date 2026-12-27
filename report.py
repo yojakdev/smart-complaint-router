@@ -5,6 +5,70 @@ import json
 def pct(x):
     return '—' if x is None else f'{100*x:.2f}%'
 
+
+def threshold_explorer(r):
+    """Explore saved threshold diagnostics; the validated policy never changes."""
+    values = [{"t": v["t"], "validation": v, "test": u}
+              for v, u in zip(r["validation"], r["test"])]
+    options = ''.join(
+        '<option value="' + str(i) + '"' +
+        (' selected' if item["t"] == r["threshold"] else '') + '>' +
+        f'{item["t"]:.2f}' + (' (locked policy)' if item["t"] == r["threshold"] else '') + '</option>'
+        for i, item in enumerate(values)
+    )
+    payload = json.dumps({"locked": r["threshold"], "rows": values,
+                          "valTotal": r["sizes"][1], "testTotal": r["sizes"][2]})
+    return """<div class="explore"><style>
+.explore{margin:30px 0;background:#eaf6f2;border:1px solid #c9e5d9;border-radius:16px;padding:clamp(12px,3vw,24px)}
+.explore h2{margin:0}.explore label{display:inline-block;font-weight:700;margin:12px 0 5px}
+.explore select{font:inherit;font-weight:650;color:#122e38;background:white;border:1px solid #799d91;border-radius:8px;padding:9px 12px;width:min(100%,280px)}
+.explore select:focus-visible{outline:3px solid #08715e;outline-offset:2px}
+.explore .explore-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:18px 0}
+.explore .split-card{background:white;border-radius:10px;padding:clamp(10px,2vw,16px)}
+.explore .split-card h3{font-size:14px;line-height:1.25;letter-spacing:.3px;margin:0 0 12px;color:#122e38}
+.explore .split-card dl{margin:0}.explore .split-card dt{font-size:13px;margin-top:9px;color:#37565b}
+.explore .split-card dd{font:24px/1.2 Georgia;color:#08715e;margin:0 0 5px;font-variant-numeric:tabular-nums}
+.explore .track{height:8px;background:#dde8e4;border-radius:12px;overflow:hidden;margin-bottom:12px}
+.explore .fill{height:100%;background:#08715e;transition:width .15s ease;border-radius:12px}
+.explore .split-card.test .fill{background:#365e8b}
+.explore .explore-status{background:#fff;border-radius:8px;padding:12px;margin:0}
+@media(max-width:475px){.explore .explore-grid{grid-template-columns:1fr}.explore select{width:100%}}
+@media(prefers-reduced-motion:reduce){.explore .fill{transition:none}}
+</style><small style="color:#08715e">INTERACTIVE / DIAGNOSTICS</small><h2>Explore the routing trade-off</h2>
+<p>Choose any score cutoff to see the saved May and June outcomes side by side. The June results are diagnostic only; the policy was selected on May and stays locked.</p>
+<label for="cutoff">Minimum score</label><br><select id="cutoff">""" + options + """</select>
+<div class="explore-grid" aria-live="polite" aria-atomic="true">
+<div class="split-card"><h3>May · Validation</h3><dl><dt>Coverage</dt><dd id="mayCoverage"></dd><dd class="track" aria-hidden="true"><div id="mayFill" class="fill"></div></dd><dt>Correct among automatic</dt><dd id="mayPrecision"></dd><dt>Wrong automatic</dt><dd id="mayWrong"></dd><dt>Review required</dt><dd id="mayReview"></dd></dl></div>
+<div class="split-card test"><h3>June · Held-out test</h3><dl><dt>Coverage</dt><dd id="junCoverage"></dd><dd class="track" aria-hidden="true"><div id="junFill" class="fill"></div></dd><dt>Correct among automatic</dt><dd id="junPrecision"></dd><dt>Wrong automatic</dt><dd id="junWrong"></dd><dt>Review required</dt><dd id="junReview"></dd></dl></div></div>
+<p class="explore-status" id="cutoff-status" role="status"></p>
+<noscript><p>JavaScript is disabled. The complete comparison table below remains available.</p></noscript>
+<script type="application/json" id="threshold-data">""" + payload + """</script>
+<script>(function(){
+"use strict";
+const data=JSON.parse(document.getElementById("threshold-data").textContent);
+const select=document.getElementById("cutoff");
+const pct=v=>v===null?"—":(100*v).toFixed(2)+"%";
+const numeric=n=>n.toLocaleString("en-US");
+function panel(prefix,r,total){
+ document.getElementById(prefix+"Coverage").textContent=pct(r.coverage);
+ document.getElementById(prefix+"Fill").style.width=(100*r.coverage)+"%";
+ document.getElementById(prefix+"Precision").textContent=pct(r.precision);
+ document.getElementById(prefix+"Wrong").textContent=numeric(r.wrong);
+ document.getElementById(prefix+"Review").textContent=numeric(total-r.n);
+}
+function update(){
+ const row=data.rows[Number(select.value)];
+ panel("may",row.validation,data.valTotal);
+ panel("jun",row.test,data.testTotal);
+ const eligible=row.validation.n>=100 && row.validation.precision!==null && row.validation.precision>=.90;
+ const comparison=eligible?"meets":"does not meet";
+ document.getElementById("cutoff-status").textContent=(row.t===data.locked?"Locked May policy. ":"Diagnostic cutoff only. ")+"This cutoff "+comparison+" the May acceptance rule (≥100 automatic cases and ≥90% correct). The locked policy remains "+data.locked.toFixed(2)+".";
+}
+select.addEventListener("change",update);
+update();
+})();</script></div>"""
+
+
 def render(r):
     a=r['selected']
     n=r['sizes'][2]
@@ -22,7 +86,7 @@ def render(r):
 <main><small style="color:#08715e">01 / DECISION</small><h2>{n-a['n']:,} for review · {a['wrong']:,} wrong automatic routes</h2>
 {bar(a['coverage'])}<p>Green shows the {a['n']:,} automatic decisions at score ≥ {r['threshold']:.2f}. The rest require review. Human outcomes are unknown.</p>
 <p>TF–IDF + logistic regression scored {pct(r['model']['accuracy'])} accuracy across all cases. Always predicting the training majority yielded {pct(r['baseline']['accuracy'])} accuracy and {r['baseline']['macro']:.3f} macro F1.</p>
-<p><b>Hold deployment.</b> May reached {v['precision']:.2%} against a 90% target. June reached {a['precision']:.2%} (95% Wilson interval {pct(a['interval'][0])}–{pct(a['interval'][1])}). Inspect small queues before relying on this average. Keep people in the loop.</p><h2>02 / Where to draw the line</h2>Maximize validation coverage with ≥90% correct and ≥100 automatic decisions. Highlight marks the locked choice. Other test rows are diagnostic only.
+<p><b>Hold deployment.</b> May reached {v['precision']:.2%} against a 90% target. June reached {a['precision']:.2%} (95% Wilson interval {pct(a['interval'][0])}–{pct(a['interval'][1])}). Inspect small queues before relying on this average. Keep people in the loop.</p>{threshold_explorer(r)}<h2>02 / Where to draw the line</h2>Maximize validation coverage with ≥90% correct and ≥100 automatic decisions. Highlight marks the locked choice. Other test rows are diagnostic only.
 <div class=wrap><table><tr><th>Score ≥</th><th>Val. correct %</th><th>Test coverage</th><th>Test correct %¹</th><th>Wrong</th></tr>"""
     for v,u in zip(r['validation'],r['test']):
         html+=row(u['t'],pct(v['precision']),pct(u['coverage']),pct(u['precision']),u['wrong']).replace('<tr>','<tr class=pick>' if u['t']==r['threshold'] else '<tr>')
